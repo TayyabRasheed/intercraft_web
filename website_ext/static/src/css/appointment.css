@@ -1,0 +1,538 @@
+/* Schedule Meeting /appointment — Intercraft UI alignment */
+
+:root {
+    --ic-appointment-header-offset: calc(var(--top-bar-height, 40px) + var(--nav-height, 80px));
+    --ic-font: 'Manrope', sans-serif;
+    --ic-brand: #ff5500;
+    --ic-brand-deep: #d12c09;
+    --ic-brand-warm: #f25c05;
+    --ic-text: #303030;
+    --ic-muted: #4c4c4c;
+    --ic-border: #ececec;
+    --ic-surface: #f9f9f9;
+    --ic-gradient: linear-gradient(to right, #d12c09, #f25c05);
+    --ic-gradient-hover: linear-gradient(to right, #f25c05, #d12c09);
+    --ic-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ic-appt-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ic-appt-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes ic-appt-slot-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ic-appt-pulse {
+    0%, 100% { box-shadow: 0 8px 18px rgba(209, 44, 9, 0.28); }
+    50% { box-shadow: 0 8px 22px rgba(209, 44, 9, 0.42); }
+}
+
+/* Match website typeface (Manrope) */
+.o_wappointment_wrap,
+.o_appointment_index,
+.o_appointment,
+.o_wappointment_wrap *:not(i):not(.fa):not(.oi),
+.o_appointment_index *:not(i):not(.fa):not(.oi),
+.o_appointment *:not(i):not(.fa):not(.oi) {
+    font-family: var(--ic-font);
+}
+
+/* Clear fixed top-bar + navbar so content is not hidden */
+.o_wappointment_wrap,
+.o_appointment_index {
+    padding-top: calc(var(--ic-appointment-header-offset) + 28px) !important;
+    padding-bottom: 72px;
+    min-height: calc(100vh - var(--ic-appointment-header-offset));
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse 70% 45% at 85% 10%, rgba(255, 85, 0, 0.08), transparent 55%),
+        radial-gradient(ellipse 55% 40% at 5% 90%, rgba(209, 44, 9, 0.05), transparent 50%),
+        var(--ic-surface);
+}
+
+body:has(.o_wappointment_wrap) nav.navbar.fixed-top,
+body:has(.o_appointment_index) nav.navbar.fixed-top {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Drop empty right column — use full booking width */
+.o_appointment_details_column {
+    display: none !important;
+}
+
+/* Hide backend "Add Custom Questions" manager banner */
+.o_appointment .alert.alert-info.o_not_editable[role="status"] {
+    display: none !important;
+}
+
+.o_wappointment_wrap .container-lg {
+    max-width: 1120px;
+}
+
+.o_wappointment_wrap .container-lg > .row {
+    justify-content: center;
+}
+
+.o_wappointment_wrap .container-lg > .row > [class*="col-md-8"],
+.o_wappointment_wrap .container-lg > .row > .col-12.col-md-8 {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Booking shell fills the page width */
+.o_wappointment_wrap .o_appointment {
+    background: #fff;
+    border: 1px solid var(--ic-border);
+    border-radius: 18px;
+    padding: 2rem 2.25rem 1.75rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+}
+
+/* Soft entrance for booking content */
+.o_wappointment_wrap nav.d-print-none {
+    animation: ic-appt-fade-up 0.45s var(--ic-ease) both;
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.o_appointment .o_appointment_info_main {
+    animation: ic-appt-fade-up 0.55s var(--ic-ease) 0.08s both;
+}
+
+/* Calendar + time: balanced wider split */
+@media (min-width: 1200px) {
+    .o_appointment .o_appointment_info_main > .row > .col-xl-8 {
+        flex: 0 0 58%;
+        max-width: 58%;
+    }
+
+    .o_appointment .o_appointment_info_main > .row > .col-xl-4 {
+        flex: 0 0 42%;
+        max-width: 42%;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* Progress + page titles */
+.o_wappointment_progress_bar {
+    gap: 0.35rem;
+    margin-bottom: 0.75rem !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.o_wappointment_progress_bar a,
+.o_wappointment_progress_bar li {
+    color: #b0b0b0;
+    transition: color 0.2s ease;
+}
+
+.o_wappointment_progress_bar a:hover {
+    color: var(--ic-brand) !important;
+}
+
+.o_wappointment_progress_bar a.fw-bold,
+.o_wappointment_progress_bar a.text-reset,
+.o_wappointment_progress_bar li.fw-bold {
+    color: var(--ic-brand-deep) !important;
+}
+
+.o_wappointment_progress_bar .text-primary {
+    color: var(--ic-brand) !important;
+}
+
+.o_appointment h4,
+.o_wappointment_wrap h4,
+.o_appointment_index h4 {
+    color: var(--ic-text);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+/* Calendar card */
+.o_appointment #calendar {
+    background: #fff;
+    border: 1px solid var(--ic-border) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    transition: box-shadow 0.3s var(--ic-ease), border-color 0.3s ease;
+}
+
+.o_appointment #calendar:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+    border-color: #e2e2e2 !important;
+}
+
+.o_appointment .o_appointment_month {
+    min-height: 400px;
+}
+
+.o_appointment .o_day_wrapper {
+    min-height: 2.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_appointment #calendarHeader {
+    background: #fff;
+    border-bottom-color: var(--ic-border) !important;
+    padding: 1rem 1.15rem !important;
+}
+
+.o_appointment #calendarHeader .o_calendar_title,
+.o_appointment #calendarHeader span,
+.o_appointment #calendarHeader strong {
+    color: var(--ic-text);
+    font-weight: 700;
+}
+
+.o_appointment #calendarHeader .btn-light {
+    background: transparent;
+    border: 1px solid var(--ic-border);
+    color: var(--ic-muted);
+    border-radius: 8px;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ic-ease), background 0.2s ease;
+}
+
+.o_appointment #calendarHeader .btn-light:hover {
+    border-color: var(--ic-brand);
+    color: var(--ic-brand);
+    background: rgba(255, 85, 0, 0.06);
+    box-shadow: 0 4px 12px rgba(255, 85, 0, 0.12);
+    transform: scale(1.06);
+}
+
+.o_appointment #calendarHeader .btn-light:active {
+    transform: scale(0.96);
+}
+
+.o_appointment .o_website_calendar_weekdays th,
+.o_appointment .o_website_calendar_weekdays td {
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.35rem !important;
+}
+
+/* Available day cells */
+.o_appointment .o_slot_button.btn-outline-primary,
+.o_appointment .o_day_wrapper.btn-outline-primary {
+    color: var(--ic-brand) !important;
+    border-color: rgba(255, 85, 0, 0.45) !important;
+    background: #fff !important;
+    border-radius: 999px !important;
+    font-weight: 600;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background 0.25s var(--ic-ease), border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s var(--ic-ease), transform 0.2s var(--ic-ease);
+}
+
+.o_appointment .o_slot_button.btn-outline-primary:hover,
+.o_appointment .o_day_wrapper.btn-outline-primary:hover {
+    color: #fff !important;
+    border-color: transparent !important;
+    background: var(--ic-gradient) !important;
+    box-shadow: 0 8px 16px rgba(209, 44, 9, 0.25);
+    transform: translateY(-2px) scale(1.06);
+}
+
+.o_appointment .o_slot_button.btn-outline-primary:active,
+.o_appointment .o_day_wrapper.btn-outline-primary:active {
+    transform: scale(0.96);
+}
+
+.o_appointment .o_slot_button.o_slot_selected,
+.o_appointment .o_slot_button.active,
+.o_appointment .o_day_wrapper.active {
+    color: #fff !important;
+    border-color: transparent !important;
+    background: var(--ic-gradient) !important;
+    box-shadow: 0 8px 18px rgba(209, 44, 9, 0.28);
+    animation: ic-appt-pop 0.35s var(--ic-ease), ic-appt-pulse 2.2s ease-in-out 0.35s infinite;
+}
+
+.o_appointment .o_day_wrapper.border-transparent {
+    color: #c4c4c4;
+}
+
+/* Today underline uses brand instead of danger */
+.o_appointment_days .o_today .o_day_wrapper::after {
+    background-color: var(--ic-brand) !important;
+}
+
+/* Time slots — fill remaining column */
+.o_appointment_availabilities {
+    background: #fafafa;
+    border: 1px solid var(--ic-border);
+    border-radius: 14px;
+    padding: 1.15rem 1.15rem 1.25rem;
+    flex: 1 1 auto;
+    min-height: 400px;
+    height: 100%;
+}
+
+.o_appointment_availabilities .o_slots_list {
+    max-height: none;
+}
+
+.o_appointment_availabilities .o_slots_list > [class*="col-"] {
+    display: flex;
+    animation: ic-appt-slot-in 0.4s var(--ic-ease) both;
+    margin-bottom: 0.55rem;
+}
+
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(1) { animation-delay: 0.04s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(2) { animation-delay: 0.08s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(3) { animation-delay: 0.12s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(4) { animation-delay: 0.16s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(5) { animation-delay: 0.2s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(6) { animation-delay: 0.24s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(7) { animation-delay: 0.28s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(8) { animation-delay: 0.32s; }
+.o_appointment_availabilities .o_slots_list > [class*="col-"]:nth-child(n+9) { animation-delay: 0.36s; }
+
+.o_appointment_availabilities .o_slot_hours,
+.o_appointment .o_slot_hours.btn-outline-primary {
+    white-space: nowrap;
+    min-height: 50px;
+    height: 50px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    border-radius: 10px !important;
+    flex: 1 1 auto;
+    color: var(--ic-brand) !important;
+    border: 1px solid var(--ic-border) !important;
+    background: #fff !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s var(--ic-ease), background 0.25s ease, color 0.25s ease, transform 0.2s var(--ic-ease);
+}
+
+.o_appointment_availabilities .o_slot_hours:hover,
+.o_appointment .o_slot_hours.btn-outline-primary:hover {
+    border-color: var(--ic-brand) !important;
+    box-shadow: 0 8px 18px rgba(255, 85, 0, 0.16);
+    transform: translateY(-2px);
+    color: var(--ic-brand-deep) !important;
+    background: #fff !important;
+}
+
+.o_appointment_availabilities .o_slot_hours:active,
+.o_appointment .o_slot_hours.btn-outline-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.o_appointment_availabilities .o_slot_hours.o_slot_hours_selected,
+.o_appointment_availabilities .o_slot_hours.active,
+.o_appointment .o_slot_hours.o_slot_hours_selected,
+.o_appointment .o_slot_hours.active {
+    color: #fff !important;
+    border-color: transparent !important;
+    background: var(--ic-gradient) !important;
+    box-shadow: 0 8px 22px rgba(209, 44, 9, 0.3);
+    animation: ic-appt-pop 0.35s var(--ic-ease);
+}
+
+.o_appointment_availabilities label,
+.o_appointment .o_appointment_availabilities .small,
+.o_appointment_availabilities .small {
+    color: var(--ic-muted);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.85rem !important;
+    display: block;
+}
+
+/* Timezone select — match contact form controls */
+.o_appointment_timezone_selection {
+    margin-top: 1.15rem !important;
+}
+
+.o_appointment_timezone_selection label {
+    color: var(--ic-text);
+    font-weight: 600 !important;
+    font-size: 0.875rem;
+}
+
+.o_appointment_timezone_selection .form-select {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.65rem 2rem 0.65rem 0.85rem;
+    font-size: 0.875rem;
+    color: var(--ic-text);
+    background-color: #fff;
+    transition: border-color 0.25s ease, box-shadow 0.25s var(--ic-ease), transform 0.2s ease;
+    max-width: 100%;
+    width: 75% !important;
+}
+
+.o_appointment_timezone_selection .form-select:hover {
+    border-color: rgba(255, 85, 0, 0.55);
+}
+
+.o_appointment_timezone_selection .form-select:focus {
+    border-color: var(--ic-brand);
+    box-shadow: 0 0 0 0.2rem rgba(255, 85, 0, 0.25);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+/* Details form + confirm CTAs */
+.o_appointment .form-control,
+.o_appointment .form-select,
+.o_appointment_attendee_form .form-control,
+.o_appointment_attendee_form .form-select {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.o_appointment .form-control:focus,
+.o_appointment .form-select:focus,
+.o_appointment_attendee_form .form-control:focus,
+.o_appointment_attendee_form .form-select:focus {
+    border-color: var(--ic-brand);
+    box-shadow: 0 0 0 0.2rem rgba(255, 85, 0, 0.25);
+}
+
+.o_appointment .col-form-label,
+.o_appointment_attendee_form .col-form-label {
+    color: var(--ic-text);
+    font-weight: 600 !important;
+}
+
+.o_appointment .btn-primary,
+.o_appointment_form_confirm_btn.btn-primary,
+.o_wappointment_wrap .btn-primary {
+    background: var(--ic-gradient) !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 700;
+    border-radius: 8px !important;
+    padding: 0.65rem 1.35rem;
+    box-shadow: 0 8px 22px rgba(209, 44, 9, 0.28);
+    transition: background 0.25s ease, box-shadow 0.25s var(--ic-ease), transform 0.2s var(--ic-ease);
+}
+
+.o_appointment .btn-primary:hover,
+.o_appointment_form_confirm_btn.btn-primary:hover,
+.o_wappointment_wrap .btn-primary:hover {
+    background: var(--ic-gradient-hover) !important;
+    color: #fff !important;
+    box-shadow: 0 14px 30px rgba(209, 44, 9, 0.4);
+    transform: translateY(-2px);
+}
+
+.o_appointment .btn-primary:active,
+.o_appointment_form_confirm_btn.btn-primary:active,
+.o_wappointment_wrap .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.o_appointment .btn-link {
+    color: var(--ic-brand);
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.o_appointment .btn-link:hover {
+    color: var(--ic-brand-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_wappointment_wrap nav.d-print-none,
+    .o_appointment .o_appointment_info_main,
+    .o_appointment_availabilities .o_slots_list > [class*="col-"],
+    .o_appointment .o_slot_button.o_slot_selected,
+    .o_appointment .o_day_wrapper.active,
+    .o_appointment_availabilities .o_slot_hours.o_slot_hours_selected {
+        animation: none !important;
+    }
+
+    .o_appointment #calendar,
+    .o_appointment .o_slot_button.btn-outline-primary,
+    .o_appointment .o_day_wrapper.btn-outline-primary,
+    .o_appointment_availabilities .o_slot_hours,
+    .o_appointment .btn-primary {
+        transition: none !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .o_wappointment_wrap,
+    .o_appointment_index {
+        padding-top: calc(var(--ic-appointment-header-offset) + 20px) !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .o_wappointment_wrap .o_appointment {
+        padding: 1.35rem 1.25rem;
+    }
+
+    .o_appointment_availabilities {
+        min-height: 0;
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .o_wappointment_wrap,
+    .o_appointment_index {
+        padding-top: calc(var(--ic-appointment-header-offset) + 16px) !important;
+    }
+
+    .o_appointment h4,
+    .o_wappointment_wrap h4 {
+        font-size: 1.25rem;
+    }
+
+    .o_appointment_timezone_selection .form-select {
+        width: 100% !important;
+    }
+}

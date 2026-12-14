@@ -7,8 +7,8 @@ class ChatConfig(http.Controller):
 
     @http.route('/web/chat/config', type='json', auth='public')
     def get_chat_config(self):
-        api_url = request.env['ir.config_parameter'].sudo().get_param(
-            'website_chatter.api_chatter',
-            default=''
-        )
-        return {'api_url': api_url}
+        ICP = request.env['ir.config_parameter'].sudo()
+        return {
+            'api_url': ICP.get_param('website_chatter.api_chatter', default=''),
+            'call_url': ICP.get_param('website_chatter.call_url', default=''),
+        }

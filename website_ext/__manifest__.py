@@ -1,6 +1,6 @@
 {
     'name': 'Website Ext',
-    'version': '17.0.1.8.4',
+    'version': '17.0.1.8.7',
     'category': 'Website',
     'description': "Module to resdeign website",
     'author': 'Intercraftsol',

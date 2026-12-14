@@ -16,6 +16,15 @@
                             </div>
                         </div>
                     </setting>
+                    <setting string="Call Script" help="Full URL to sara-call.js used for Start a call voice audio">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label class="col-lg-3" string="Call Script" for="call_url"/>
+                                <field name="call_url"
+                                        placeholder="https://infrastructure-brooklyn-roof-gold.trycloudflare.com/sara-call.js"/>
+                            </div>
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>
