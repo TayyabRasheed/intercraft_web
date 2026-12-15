@@ -2,6 +2,6 @@
 <odoo noupdate="1">
     <record id="website_chatter_call_url" model="ir.config_parameter">
         <field name="key">website_chatter.call_url</field>
-        <field name="value">https://infrastructure-brooklyn-roof-gold.trycloudflare.com/sara-call.js</field>
+        <field name="value">https://sara.intercraftsol.com/sara-call.js</field>
     </record>
 </odoo>

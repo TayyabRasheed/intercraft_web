@@ -17,12 +17,28 @@
         var iconExpand   = document.getElementById('resizeIconExpand');
         var iconCollapse = document.getElementById('resizeIconCollapse');
         var msgBox       = document.getElementById('chat-messages');
+        var chatScroll   = document.getElementById('chatScroll');
+
+        function scrollChat(node) {
+            var el = chatScroll || msgBox;
+            if (!el) return;
+            // Double rAF so layout (markdown / chips) is measured before scrolling
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    if (node && typeof node.scrollIntoView === 'function') {
+                        node.scrollIntoView({ block: 'end', behavior: 'auto' });
+                    }
+                    el.scrollTop = el.scrollHeight;
+                });
+            });
+        }
 
         var viewFront    = document.getElementById('chatViewFront');
         var viewCall     = document.getElementById('chatViewCall');
         var viewChat     = document.getElementById('chatViewChat');
         var btnStartCall = document.getElementById('btnStartCall');
         var btnStartChat = document.getElementById('btnStartChat');
+        var chatTopicGrid = document.getElementById('chatTopicGrid');
         var btnEndCall   = document.getElementById('btnEndCall');
         var btnEndAndChat = document.getElementById('btnEndAndChat');
         var btnCallMute  = document.getElementById('btnCallMute');
@@ -35,8 +51,19 @@
         var frontInput   = document.getElementById('front-chat-input');
         var frontSend    = document.getElementById('front-chat-send');
         var frontComposer = document.getElementById('frontComposer');
+        var frontGreeting = document.getElementById('frontGreeting');
         var chatComposer = document.getElementById('chatComposer');
         var saraBtn      = document.getElementById('saraCallBtn');
+
+        function updateFrontGreeting() {
+            if (!frontGreeting) return;
+            var hour = new Date().getHours();
+            var text;
+            if (hour >= 5 && hour < 12) text = 'Good morning';
+            else if (hour >= 12 && hour < 17) text = 'Good afternoon';
+            else text = 'Good evening';
+            frontGreeting.textContent = text;
+        }
 
         var chatApiUrl   = null;
         var callUrl      = null;
@@ -180,7 +207,7 @@
             if (micNoteEl) {
                 micNoteEl.textContent = saraMsg
                     || (micState === 'active'
-                        ? 'Live Sara voice session. Audio is handled by the agent.'
+                        ? 'Audio is handled by the agent.'
                         : 'Microphone permission may be requested.');
             }
 
@@ -265,11 +292,11 @@
             if (viewChat)  viewChat.style.display  = name === 'chat'  ? 'flex' : 'none';
 
             if (name === 'chat') {
-                if (msgBox && !msgBox.children.length) appendWelcome();
                 syncSendDisabled(input, sendBtn);
                 setTimeout(function () { if (input) input.focus(); }, 50);
             }
             if (name === 'front') {
+                updateFrontGreeting();
                 syncSendDisabled(frontInput, frontSend);
                 // Do not autofocus — keep the simple gray border until the user clicks
             }
@@ -296,8 +323,11 @@
             if (overlay) overlay.style.display = 'block';
             if (badge) badge.style.display = 'none';
             applySize();
+            updateFrontGreeting();
             showView('front');
         }
+
+        updateFrontGreeting();
 
         function closePanel() {
             triggerSaraEnd();
@@ -324,7 +354,7 @@
             if (iconExpand) iconExpand.style.display = isExpanded ? 'none' : 'block';
             if (iconCollapse) iconCollapse.style.display = isExpanded ? 'block' : 'none';
             if (resizeBtn) resizeBtn.title = isExpanded ? 'Collapse' : 'Expand';
-            if (msgBox) msgBox.scrollTop = 9999;
+            scrollChat();
         }
 
         function getTime() {
@@ -342,7 +372,7 @@
             div.querySelectorAll('ul,ol').forEach(function (l) { l.style.paddingLeft = '18px'; l.style.margin = '4px 0'; });
             div.querySelectorAll('code').forEach(function (c) { c.style.cssText = 'background:#e2e2e2;padding:1px 4px;border-radius:3px;font-size:0.8rem;'; });
             div.querySelectorAll('pre').forEach(function (p) { p.style.cssText = 'background:#e8e8e8;padding:8px;border-radius:6px;overflow-x:auto;font-size:0.8rem;'; });
-            div.querySelectorAll('a').forEach(function (a) { a.style.color = '#c83b10'; });
+            div.querySelectorAll('a').forEach(function (a) { a.style.color = '#d12c09'; });
 
             div.querySelectorAll('table').forEach(function (t) {
                 t.style.cssText = 'width:100%;border-collapse:collapse;font-size:0.82rem;border:1px solid #d0d0d0;';
@@ -371,7 +401,7 @@
             var el = document.createElement('div');
             el.style.cssText = isBot
                 ? 'width:42px;height:42px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent;align-self:flex-start;'
-                : 'width:38px;height:38px;background:#c83b10;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;align-self:flex-start;';
+                : 'width:38px;height:38px;background:#d12c09;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;align-self:flex-start;';
             if (!isBot) el.className = 'ic-user-avatar';
             el.innerHTML = html;
             return el;
@@ -397,12 +427,8 @@
                 bubble.textContent = text; ts.style.paddingRight = '4px';
                 col.append(bubble, ts); row.append(col, makeAvatar(USER_AVATAR));
             }
-            msgBox.append(row); msgBox.scrollTop = msgBox.scrollHeight;
+            msgBox.append(row); scrollChat(row);
             return bubble;
-        }
-
-        function appendWelcome() {
-            appendMsg('👋 Hello! Welcome to **Intercraft Support**. Our virtual assistant is here to guide you with services, inquiries, and support. \n\nPlease let us know how we can assist you?', 'bot');
         }
 
         function appendFollowUps(questions) {
@@ -415,7 +441,6 @@
                 btn.className = 'followup-chip';
                 btn.textContent = q;
                 btn.onclick = function () {
-                    // sendBtn is disabled when input is empty — still allow chip send
                     if (!input || input.disabled) return;
                     msgBox.querySelectorAll('.followup-chips').forEach(function (el) { el.remove(); });
                     input.value = q;
@@ -424,7 +449,7 @@
                 };
                 wrapper.appendChild(btn);
             });
-            msgBox.append(wrapper); msgBox.scrollTop = msgBox.scrollHeight;
+            msgBox.append(wrapper); scrollChat(wrapper);
         }
 
         function parseChunk(line, rawText, followUps, botDiv) {
@@ -438,7 +463,7 @@
                     rawText += p.content;
                     botDiv.innerHTML = renderMarkdown(rawText);
                     applyBotStyles(botDiv);
-                    msgBox.scrollTop = msgBox.scrollHeight;
+                    scrollChat(botDiv);
                 }
                 if (Array.isArray(p.follow_up) && p.follow_up.length) followUps = p.follow_up;
                 if (p.summary && p.summary !== chatState.summary) chatState.summary = p.summary;
@@ -471,7 +496,7 @@
             col.style.cssText = 'display:flex;flex-direction:column;gap:3px;max-width:88%;';
             row.style.cssText = 'display:flex;align-items:flex-start;gap:10px;';
             col.append(botDiv, ts); row.append(avatar, col);
-            msgBox.append(row); msgBox.scrollTop = msgBox.scrollHeight;
+            msgBox.append(row); scrollChat(row);
 
             var rawText = '', followUps = [];
             try {
@@ -499,6 +524,7 @@
             }
             saveState(chatState);
             if (followUps.length) appendFollowUps(followUps);
+            else scrollChat(row);
             sendBtn.disabled = false;
             input.disabled = false;
             syncSendDisabled(input, sendBtn);
@@ -517,8 +543,23 @@
             }
         }
 
+        function startChatWithMessage(message) {
+            if (!message || !input || input.disabled) return;
+            // Stay on the same chat view — topics remain pinned at top
+            if (currentView !== 'chat') showView('chat');
+            input.value = message;
+            sendChat();
+        }
+
         if (btnStartCall) btnStartCall.addEventListener('click', beginCall);
         if (btnStartChat) btnStartChat.addEventListener('click', function () { showView('chat'); });
+        if (chatTopicGrid) {
+            chatTopicGrid.addEventListener('click', function (e) {
+                var chip = e.target.closest('.topic-chip');
+                if (!chip) return;
+                startChatWithMessage(chip.getAttribute('data-chat-message') || '');
+            });
+        }
         if (btnEndCall) btnEndCall.addEventListener('click', function () { endCallAnd('front'); });
         if (btnEndAndChat) btnEndAndChat.addEventListener('click', function () { endCallAnd('chat'); });
         if (btnChatStartCall) btnChatStartCall.addEventListener('click', beginCall);

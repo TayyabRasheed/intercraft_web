@@ -22,7 +22,7 @@
                         <strong>Intercraft Support</strong>
                         <div class="ic-status">
                             <span class="ic-dot" aria-hidden="true"></span>
-                            <span class="ic-status-text">AI Assistant Online</span>
+                            <span class="ic-status-text">Online</span>
                         </div>
                     </div>
                     <button type="button" id="chatClearBtn" class="ic-iconbtn" aria-label="Clear chat" title="Clear chat">
@@ -50,6 +50,7 @@
                     <div class="ic-body">
                         <div class="ic-welcome large-actions">
                             <div class="welcome-heading">
+                                                                <div id="frontGreeting" class="welcome-greeting">Good morning</div>
                                 <h3>How can we help you?</h3>
                                 <p>Choose how you'd like to connect.</p>
                             </div>
@@ -141,9 +142,64 @@
                     </div>
                 </div>
 
-                <!-- ── Chat ── -->
+                <!-- ── Chat (topics scroll with messages — not sticky) ── -->
                 <div id="chatViewChat" class="ic-view" style="display:none;">
-                    <div id="chat-messages" class="ic-body" role="log" aria-live="polite"></div>
+                    <div id="chatScroll" class="ic-body chat-scroll">
+                        <div id="chatTopicsPanel" class="chat-topics-panel">
+                            <div class="topics-bot-avatar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="4" y="7" width="16" height="13" rx="3"/>
+                                    <path d="M12 7V3h-3M1 12h3m16 0h3M9 12v3m6-3v3"/>
+                                </svg>
+                            </div>
+                            <div class="welcome-heading">
+                                <h3>How can I help you today?</h3>
+                                <p>Ask me anything about Intercraft, or choose a topic to get started.</p>
+                            </div>
+                            <div class="explore-topics">
+                                <div class="explore-topics-label">Explore a topic</div>
+                                <div class="topic-grid" id="chatTopicGrid">
+                                    <button type="button" class="topic-chip" data-chat-message="Tell me about InterCraft">
+                                        <span class="topic-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6m0-9h.01"/></svg>
+                                        </span>
+                                        About us
+                                    </button>
+                                    <button type="button" class="topic-chip" data-chat-message="What services does InterCraft offer?">
+                                        <span class="topic-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                                        </span>
+                                        Our services
+                                    </button>
+                                    <button type="button" class="topic-chip" data-chat-message="I have a project idea">
+                                        <span class="topic-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                                        </span>
+                                        Start a project
+                                    </button>
+                                    <button type="button" class="topic-chip" data-chat-message="Are there any job openings?">
+                                        <span class="topic-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 12v4"/></svg>
+                                        </span>
+                                        Careers
+                                    </button>
+                                    <button type="button" class="topic-chip" data-chat-message="Tell me about your team">
+                                        <span class="topic-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                        </span>
+                                        Our team
+                                    </button>
+                                    <button type="button" class="topic-chip" data-chat-message="How can I contact InterCraft?">
+                                        <span class="topic-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/></svg>
+                                        </span>
+                                        Contact us
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+                    </div>
                     <footer class="ic-footer">
                         <div class="ic-ongoing">
                             <span>Prefer to talk?</span>

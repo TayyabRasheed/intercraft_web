@@ -3,7 +3,7 @@
 :root {
     --ic-appointment-header-offset: calc(var(--top-bar-height, 40px) + var(--nav-height, 80px));
     --ic-font: 'Manrope', sans-serif;
-    --ic-brand: #ff5500;
+    --ic-brand: #d12c09;
     --ic-brand-deep: #d12c09;
     --ic-brand-warm: #f25c05;
     --ic-text: #303030;

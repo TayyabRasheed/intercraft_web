@@ -16,8 +16,11 @@
     ],
     'assets': {
         'web.assets_frontend': [
-            '/website_chatter/static/src/js/chatter.js',
-            '/website_chatter/static/src/css/*.css',
+            # '/website_ext/static/src/js/open_jobs.js',
+            '/website_chatter/static/src/js/*.js',
+            '/website_chatter/static/src/css/*.css'
+            # '/website_ext/static/src/scss/*.s/css'
+
         ],
     },
     'license': 'AGPL-3',

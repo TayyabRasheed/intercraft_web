@@ -1,13 +1,10 @@
-/* Intercraft Support Widget — header orange is the single brand color */
-:root {
-    --ic-brand: #c83b10;          /* header / primary */
-    --ic-brand-soft: #fff3ec;     /* soft hover / tint */
-    --ic-brand-tint: #fff8f4;
-    --ic-brand-glow: rgba(200, 59, 16, 0.28);
-}
-
+/* Intercraft Support Widget — brand scoped here so site :root --ic-brand cannot override */
 #portal_side_chat_widget {
     display: block !important;
+    --ic-brand: #d12c09;          /* header / primary */
+    --ic-brand-soft: #fff3ec;     /* soft hover / tint */
+    --ic-brand-tint: #fff8f4;
+    --ic-brand-glow: rgba(209, 44, 9, 0.28);
 }
 
 /* Sara trigger stays in DOM for data-sara-call, but is not shown */
@@ -274,6 +271,16 @@ span.ic-dot {
     margin-bottom: 14px;
 }
 
+.welcome-greeting {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ic-brand);
+    margin: 0 0 8px;
+}
+
 .welcome-heading h3 {
     font-size: 22px;
     letter-spacing: -0.65px;
@@ -349,7 +356,7 @@ span.ic-dot {
 
 .action-copy strong {
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 500;
     line-height: 1.3;
 }
 
@@ -373,6 +380,145 @@ span.ic-dot {
 }
 
 /* chat-action hover handled with .action-card:hover above */
+
+/* Topics + messages share one scroll area (topics are not sticky) */
+.chat-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.chat-topics-panel {
+    flex-shrink: 0;
+    padding: 4px 0 8px;
+    background: transparent;
+    border: none;
+    text-align: left;
+}
+
+.topics-bot-avatar {
+    width: 42px;
+    height: 42px;
+    margin: 0 0 12px;
+    border-radius: 12px;
+    background: var(--ic-brand-soft);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--ic-brand);
+}
+
+.topics-bot-avatar svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chat-topics-panel .welcome-heading {
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.chat-topics-panel .welcome-heading h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #202124;
+    margin: 0 0 6px;
+}
+
+.chat-topics-panel .welcome-heading p {
+    font-size: 13px;
+    color: #6b6b6b;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.explore-topics {
+    width: 100%;
+    margin-top: 4px;
+    text-align: left;
+}
+
+.explore-topics-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #626262;
+    margin: 0 0 10px;
+}
+
+/* Wrap chips to content width (no stretched empty space) */
+.topic-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.topic-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px;
+    width: fit-content !important;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #fff !important;
+    color: #5c3d2e !important;
+    border: 1.5px solid #f0c4b0 !important;
+    border-radius: 9px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+.topic-chip:hover {
+    background: var(--ic-brand-soft) !important;
+    border: 1px solid var(--ic-brand) !important;
+}
+
+.topic-chip:focus-visible {
+    outline: 2px solid var(--ic-brand);
+    outline-offset: 2px;
+}
+
+.topic-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #8a5a44;
+}
+
+.topic-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
 /* Footer / composer */
 .ic-footer {
@@ -409,13 +555,13 @@ span.ic-dot {
     opacity: 1;
 }
 
-/* Focused: bold outer + thin inner brand ring */
+/* Focused: 2px outer + thin inner brand ring */
 .ic-widget .ic-composer input:focus,
 .ic-widget .ic-composer input:focus-visible {
-    border: 3px solid var(--ic-brand);
+    border: 2px solid var(--ic-brand);
     background-color: #ffffff;
     outline: 1px solid var(--ic-brand);
-    outline-offset: -7px;
+    outline-offset: -6px;
     box-shadow: none;
 }
 
@@ -487,37 +633,46 @@ button.call-cta svg {
     color: #fff;
 }
 
-/* Suggestion chips — white pill, orange border, dark text */
-.ic-body .followup-chips {
+/* Suggestion chips — hug wrapped text (table sizing avoids empty right space) */
+.ic-body .followup-chips,
+.chat-scroll .followup-chips {
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: flex-start;
     gap: 8px;
     margin: 8px 0 4px 38px;
+    width: auto;
+    max-width: calc(100% - 38px);
 }
 
-.ic-body .followup-chips .followup-chip {
-    display: inline-flex;
-    align-items: center;
-    width: auto;
-    max-width: 100%;
+.ic-body .followup-chips .followup-chip,
+.chat-scroll .followup-chips .followup-chip {
+    display: table !important;
+    width: auto !important;
+    max-width: min(100%, 280px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
     background: #fff !important;
     color: #202124 !important;
-    border: 1.5px solid var(--ic-brand) !important;
-    border-radius: 999px !important;
+    border: 1.5px solid #f0c4b0 !important;
+    border-radius: 9px !important;
     padding: 8px 14px !important;
     font-size: 13px !important;
     font-weight: 400;
     line-height: 1.3;
     text-align: left;
+    white-space: normal;
     cursor: pointer;
     box-shadow: none !important;
 }
 
-.ic-body .followup-chips .followup-chip:hover {
-    background: var(--ic-brand-tint) !important;
-    border-color: var(--ic-brand) !important;
+.ic-body .followup-chips .followup-chip:hover,
+.chat-scroll .followup-chips .followup-chip:hover {
+    background: var(--ic-brand-soft) !important;
+    border: 1px solid var(--ic-brand) !important;
 }
 
 /* Call view */
