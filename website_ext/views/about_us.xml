@@ -403,10 +403,10 @@
                                     </a>
                                 </div>
                                 <div class="col-lg-6 col-md-6 mb-4">
-                                    <a class="feature-card" href="/resource-augmentation">
+                                    <a class="feature-card" href="/blockchain">
                                         <div class="feature-icon">
                                             <img src="/website_ext/static/src/images/services-section/blockchain/coloured/chart-network.svg"
-                                                 alt="Resource Aug"/>
+                                                 alt="Blockchain Services"/>
                                         </div>
                                         <h3 class="feature-title">Blockchain Services</h3>
                                         <p class="feature-description">
